@@ -34,14 +34,17 @@ version-go-check: ## Check available version Go
 	latest_minor=$$(echo "$$latest" | cut -d. -f1,2); \
 	echo "Current version: $$current"; \
 	echo "Last version in release $(GO_RELEASE): $$latest"; \
-	if [ "$$current_minor" != "$(GO_RELEASE)" ]; then \
-		echo "Release $(GO_RELEASE) transition required"; \
+	if [ "$$(echo "$$current_minor" | cut -d. -f1,2 | tr -d '.')" -lt "$$(echo "$(GO_RELEASE)" | tr -d '.')" ]; then \
+		echo "Go version $$current is older than required $(GO_RELEASE). Please upgrade."; \
 		exit 1; \
-	elif [ "$$current" != "$$latest" ]; then \
+	elif [ "$$current_minor" = "$(GO_RELEASE)" ] && [ "$$current" != "$$latest" ]; then \
 		echo "Upgrade available to $$latest"; \
 		echo "Execute: make install-go"; \
-	else \
+	elif [ "$$current_minor" = "$(GO_RELEASE)" ]; then \
 		echo "The latest version in $(GO_RELEASE) is installed"; \
+	else \
+		echo "Go version $$current is newer than $(GO_RELEASE). This is acceptable."; \
+		echo "To use this release, set: GO_RELEASE=$$current_minor"; \
 	fi
 
 .PHONY: go-update-if-needed

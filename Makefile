@@ -12,12 +12,6 @@ endif
 # Extract tool names from filenames (e.g., mk/go.mk → go)
 TOOLS := $(notdir $(basename $(MK_FILES)))
 
-GO_RELEASE = 1.24
-GO_DOWNLOAD_URL = https://go.dev/dl/?mode=json
-GO_INSTALL_DIR = /usr/local
-BIN_DIR = /usr/local/bin
-SUDO = sudo
-
 # ==============================================================================
 # Help
 # ==============================================================================

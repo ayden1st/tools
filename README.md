@@ -122,7 +122,12 @@ That’s it! The tool is now included in `install-dev-tools`, `version-dev-tools
 
 - Run `make list-tools` to verify your new tool is detected.
 
-- Customize `GO_RELEASE` in the main `Makefile` if you need a specific Go version branch.
+- **Customize Go version**: Set `GO_RELEASE` to specify the Go version branch (e.g., `1.24`, `1.25`).
+  ```bash
+  make version-go-check GO_RELEASE=1.25
+  make install-go GO_RELEASE=1.25
+  ```
+  The version check allows any Go version that is **not older** than the specified `GO_RELEASE`.
 
 ---
 
